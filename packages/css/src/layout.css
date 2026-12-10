@@ -1,0 +1,70 @@
+.nl-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-lg);
+  padding-right: var(--spacing-lg);
+}
+
+.nl-container-md {
+  max-width: 48rem; /* 768px */
+}
+
+.nl-container-lg {
+  max-width: 64rem; /* 1024px */
+}
+
+/* Stack - vertical flow */
+.nl-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Row - horizontal flow */
+.nl-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.nl-row-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Grid presets */
+.nl-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.nl-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.nl-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+/* Gap utilities - using token scale */
+.nl-gap-xs {
+  gap: var(--spacing-xs);
+} /* 4px */
+.nl-gap-sm {
+  gap: var(--spacing-sm);
+} /* 8px */
+.nl-gap-md {
+  gap: var(--spacing-md);
+} /* 12px */
+.nl-gap-lg {
+  gap: var(--spacing-lg);
+} /* 16px */
+.nl-gap-xl {
+  gap: var(--spacing-xl);
+} /* 20px */
+.nl-gap-2xl {
+  gap: var(--spacing-2xl);
+} /* 24px */

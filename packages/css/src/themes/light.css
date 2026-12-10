@@ -1,0 +1,128 @@
+/* ================================================================
+   LIGHT THEME: System preference + manual override
+
+   Two mechanisms:
+   1. @media (prefers-color-scheme) = auto-detect OS setting
+   2. [data-theme="light"] = manual override via JS
+   ================================================================ */
+
+/* ---------------------------------------------------------------
+   AUTO: System preference (respects OS dark/light setting)
+   :root:not([data-theme="dark"]) = only when no manual override
+   --------------------------------------------------------------- */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+
+    /* Brand */
+    --color-brand: var(--gray-12); /* near black on light */
+    --color-brand-muted: var(--gray-9); /* dark gray */
+    --color-brand-subtle: var(--gray-6); /* mid gray */
+    --color-brand-on: var(--gray-0); /* white */
+
+    /* Text */
+    --color-text: var(--gray-10); /* dark gray, body text */
+    --color-text-strong: var(--gray-12); /* near black, headings */
+    --color-text-muted: var(--gray-6); /* mid gray, captions */
+    --color-text-on-muted: var(--gray-12);
+    --color-text-on-brand: var(--gray-0);
+
+    /* Background: Light = bg is lightest, surfaces slightly darker */
+    --color-bg: var(--gray-0); /* near white */
+    --color-bg-surface: var(--gray-1); /* very light gray */
+    --color-bg-muted: var(--gray-2); /* light gray */
+
+    /* Border */
+    --color-border: var(--gray-4); /* medium light */
+    --color-border-strong: var(--gray-8); /* dark gray */
+    --color-border-subtle: var(--gray-2); /* light gray */
+
+    /* State: oklch(0 0 0 / 0.04) = 4% black = subtle hover on light */
+    --color-hover: oklch(0% 0 0deg / 4%);
+    --color-active: oklch(0% 0 0deg / 8%);
+    --color-overlay: oklch(0% 0 0deg / 50%); /* lighter backdrop */
+    --color-focus-ring: oklch(55% 0.05 250deg / 40%);
+
+    /* Status */
+    --color-danger: oklch(55% 0.22 25deg); /* darker red for contrast */
+    --color-danger-hover: oklch(48% 0.24 25deg);
+    --color-danger-subtle: oklch(55% 0.22 25deg / 8%); /* 8% opacity */
+    --color-info: oklch(55% 0.18 250deg); /* darker blue */
+    --color-info-subtle: oklch(55% 0.18 250deg / 8%);
+    --color-success: oklch(60% 0.2 155deg); /* darker green */
+    --color-success-subtle: oklch(60% 0.2 155deg / 8%);
+
+    /* Accent */
+    --color-accent-orange: var(--accent-orange);
+    --color-accent-orange-subtle: oklch(75% 0.18 50deg / 8%);
+    --color-accent-green: var(--accent-green);
+    --color-accent-green-subtle: oklch(85% 0.22 155deg / 8%);
+    --color-accent-blue: var(--accent-blue);
+    --color-accent-blue-subtle: oklch(72% 0.15 250deg / 8%);
+    --color-accent-yellow: var(--accent-yellow);
+    --color-accent-yellow-subtle: oklch(88% 0.16 85deg / 8%);
+    --color-accent-red: var(--accent-red);
+    --color-accent-red-subtle: oklch(70% 0.2 25deg / 8%);
+    --color-accent-violet: var(--accent-violet);
+    --color-accent-violet-subtle: oklch(72% 0.18 290deg / 8%);
+  }
+}
+
+/* ---------------------------------------------------------------
+   MANUAL: data-theme="light" attribute on <html>
+   --------------------------------------------------------------- */
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Brand */
+  --color-brand: var(--gray-12);
+  --color-brand-muted: var(--gray-9);
+  --color-brand-subtle: var(--gray-6);
+  --color-brand-on: var(--gray-0);
+
+  /* Text */
+  --color-text: var(--gray-10);
+  --color-text-strong: var(--gray-12);
+  --color-text-muted: var(--gray-6);
+  --color-text-on-muted: var(--gray-12);
+  --color-text-on-brand: var(--gray-0);
+
+  /* Background */
+  --color-bg: var(--gray-0);
+  --color-bg-surface: var(--gray-1);
+  --color-bg-muted: var(--gray-2);
+
+  /* Border */
+  --color-border: var(--gray-4);
+  --color-border-strong: var(--gray-8);
+  --color-border-subtle: var(--gray-2);
+
+  /* State */
+  --color-hover: oklch(0% 0 0deg / 4%);
+  --color-active: oklch(0% 0 0deg / 8%);
+  --color-overlay: oklch(0% 0 0deg / 50%);
+  --color-focus-ring: oklch(55% 0.05 250deg / 40%);
+
+  /* Status */
+  --color-danger: oklch(55% 0.22 25deg);
+  --color-danger-hover: oklch(48% 0.24 25deg);
+  --color-danger-subtle: oklch(55% 0.22 25deg / 8%);
+  --color-info: oklch(55% 0.18 250deg);
+  --color-info-subtle: oklch(55% 0.18 250deg / 8%);
+  --color-success: oklch(60% 0.2 155deg);
+  --color-success-subtle: oklch(60% 0.2 155deg / 8%);
+
+  /* Accent */
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-orange-subtle: oklch(75% 0.18 50deg / 8%);
+  --color-accent-green: var(--accent-green);
+  --color-accent-green-subtle: oklch(85% 0.22 155deg / 8%);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-blue-subtle: oklch(72% 0.15 250deg / 8%);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-yellow-subtle: oklch(88% 0.16 85deg / 8%);
+  --color-accent-red: var(--accent-red);
+  --color-accent-red-subtle: oklch(70% 0.2 25deg / 8%);
+  --color-accent-violet: var(--accent-violet);
+  --color-accent-violet-subtle: oklch(72% 0.18 290deg / 8%);
+}

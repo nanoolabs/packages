@@ -1,0 +1,98 @@
+/* ================================================================
+   DARK THEME: Default
+
+   color-scheme: dark tells browser to use dark mode for
+   native elements (scrollbars, form inputs, select dropdowns).
+   ================================================================ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* ---------------------------------------------------------------
+     BRAND
+
+     The "face" of the interface. Use sparingly.
+     brand = high contrast, brand-on = text on brand background
+     --------------------------------------------------------------- */
+  --color-brand: var(--gray-0); /* white on dark */
+  --color-brand-muted: var(--gray-3); /* softer white */
+  --color-brand-subtle: var(--gray-6); /* mid gray */
+  --color-brand-on: var(--gray-12); /* near black */
+
+  /* ---------------------------------------------------------------
+     TEXT
+
+     3 tiers: strong (headings), default (body), muted (captions)
+     "on-muted" = text color when sitting on a muted background
+     --------------------------------------------------------------- */
+  --color-text: var(--gray-2); /* default body text */
+  --color-text-strong: var(--gray-0); /* headings, emphasis */
+  --color-text-muted: var(--gray-5); /* captions, metadata */
+  --color-text-on-muted: var(--gray-0); /* text on muted bg */
+  --color-text-on-brand: var(--gray-12); /* text on brand bg */
+
+  /* ---------------------------------------------------------------
+     BACKGROUND
+
+     3 tiers: bg (page), surface (cards), muted (subtle areas)
+     Dark: bg is darkest, surfaces are slightly lighter
+     --------------------------------------------------------------- */
+  --color-bg: var(--gray-12); /* page background */
+  --color-bg-surface: var(--gray-11); /* cards, panels */
+  --color-bg-muted: var(--gray-10); /* subtle backgrounds */
+
+  /* ---------------------------------------------------------------
+     BORDER
+
+     3 tiers: default, strong (emphasis), subtle (backgrounds)
+     --------------------------------------------------------------- */
+  --color-border: var(--gray-9); /* default borders */
+  --color-border-strong: var(--gray-7); /* emphasis borders */
+  --color-border-subtle: var(--gray-10); /* subtle dividers */
+
+  /* ---------------------------------------------------------------
+     STATE
+
+     Interaction feedback. These are semi transparent overlay
+     oklch(1 0 0 / 0.04) = 4% white = subtle hover glow on dark
+     oklch(0 0 0 / 0.7) = 70% black = modal backdrop
+     --------------------------------------------------------------- */
+  --color-hover: oklch(100% 0 0deg / 4%); /* hover glow */
+  --color-active: oklch(100% 0 0deg / 8%); /* active/pressed */
+  --color-overlay: oklch(0% 0 0deg / 70%); /* modal backdrop */
+  --color-focus-ring: oklch(55% 0.05 250deg / 40%); /* focus outline */
+
+  /* ---------------------------------------------------------------
+     STATUS
+
+     Functional colors for feedback. "subtle" = low opacity background.
+     oklch(L C H) = Lightness, Chroma (saturation), Hue (color angle)
+     Hue 25 = red, 250 = blue, 155 = green
+     --------------------------------------------------------------- */
+  --color-danger: oklch(65% 0.2 25deg); /* red, errors */
+  --color-danger-hover: oklch(58% 0.22 25deg); /* darker red */
+  --color-danger-subtle: oklch(65% 0.2 25deg / 12%); /* 12% opacity */
+  --color-info: oklch(65% 0.15 250deg); /* blue, info */
+  --color-info-subtle: oklch(65% 0.15 250deg / 12%);
+  --color-success: oklch(70% 0.19 155deg); /* green, success */
+  --color-success-subtle: oklch(70% 0.19 155deg / 12%);
+
+  /* ---------------------------------------------------------------
+     ACCENT: Multi color system
+
+     Used sparingly for interactive elements, badges, and emphasis.
+     "subtle" = low-opacity background for badges/callouts.
+     --------------------------------------------------------------- */
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-orange-subtle: oklch(75% 0.18 50deg / 12%);
+  --color-accent-green: var(--accent-green);
+  --color-accent-green-subtle: oklch(85% 0.22 155deg / 12%);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-blue-subtle: oklch(72% 0.15 250deg / 12%);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-yellow-subtle: oklch(88% 0.16 85deg / 12%);
+  --color-accent-red: var(--accent-red);
+  --color-accent-red-subtle: oklch(70% 0.2 25deg / 12%);
+  --color-accent-violet: var(--accent-violet);
+  --color-accent-violet-subtle: oklch(72% 0.18 290deg / 12%);
+}

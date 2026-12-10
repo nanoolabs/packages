@@ -1,0 +1,33 @@
+.nl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: var(--radius-md);
+  border: none;
+  text-decoration: none;
+}
+
+.nl-btn-primary {
+  background-color: var(--color-brand);
+  color: var(--color-brand-on);
+}
+
+.nl-btn-primary:hover {
+  background-color: var(--color-brand-muted);
+}
+
+.nl-btn-ghost {
+  background-color: transparent;
+  border: var(--border-hairline);
+  color: var(--color-text-muted);
+}
+
+.nl-btn-ghost:hover {
+  color: var(--color-brand);
+  border-color: var(--color-brand);
+}
