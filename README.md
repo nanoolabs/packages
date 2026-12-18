@@ -1,9 +1,9 @@
 # Nanoo Labs Packages [⌐■_■]
 
-pnpm monorepo for `@nlbs/*` packages:
-- `@nlbs/css` : CSS foundation (lightningcss)
-- `@nlbs/kaomoji` : Minimalist kaomoji
-- `@nlbs/og` : Open Graph image preset (peer `astro-og-canvas`)
+pnpm monorepo for `@nanoo-kit/*` packages:
+- `@nanoo-kit/css` : CSS foundation (lightningcss)
+- `@nanoo-kit/kaomoji` : Minimalist kaomoji
+- `@nanoo-kit/og` : Open Graph image preset (peer `astro-og-canvas`)
 
 ## Commands
 
