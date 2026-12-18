@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "High-performance CSS foundation for Nanoo Labs",
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "unpkg": "dist/nanoo.min.css",
   "jsdelivr": "dist/nanoo.min.css",
   "exports": {

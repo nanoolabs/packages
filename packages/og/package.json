@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "Open Graph image presets for Nanoo Labs sites",
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
