@@ -1,4 +1,4 @@
-# @nlbs/css - Theming
+# @nanoo-kit/css - theming
 
 Dark is the default theme. Light mode toggle via `@media (prefers-color-scheme: light)` or `[data-theme="light"]`.
 

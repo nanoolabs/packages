@@ -1,4 +1,4 @@
-# @nlbs/css [⌐■_■]
+# @nanoo-kit/css [⌐■_■]
 
 > CSS foundation for the Nanoo Labs ecosystem. Design tokens, resets, and utility components built on LightningCSS.
 
@@ -21,31 +21,31 @@ This package provides the core visual identity for Nanoo Labs: minimal CSS reset
 ### Install
 
 ```bash
-pnpm add @nlbs/css
+pnpm add @nanoo-kit/css
 ```
 
 ### Import
 
 ```css
 /* Tokens only (Tailwind v4, custom styling) */
-@import '@nlbs/css';
+@import '@nanoo-kit/css';
 
 /* Full package (reset + tokens + typography + components) */
-@import '@nlbs/css/full';
+@import '@nanoo-kit/css/full';
 ```
 
 ### CDN
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@nlbs/css" />
+<link rel="stylesheet" href="https://unpkg.com/@nanoo-kit/css" />
 ```
 
 ## Entry Points
 
 | Import                     | Output                | Use Case                 |
 | -------------------------- | --------------------- | ------------------------ |
-| `@import '@nlbs/css'`      | `dist/tokens.min.css` | Tailwind v4, tokens only |
-| `@import '@nlbs/css/full'` | `dist/nanoo.min.css`  | Full package             |
+| `@import '@nanoo-kit/css'`      | `dist/tokens.min.css` | Tailwind v4, tokens only |
+| `@import '@nanoo-kit/css/full'` | `dist/nanoo.min.css`  | Full package             |
 
 ## Project Structure
 
@@ -82,8 +82,8 @@ Pure neutral grays with zero chroma (no color tint):
 Theme-aware tokens that reference primitives:
 
 ```css
---color-text: var(--gray-2); /* body text */
---color-bg: var(--gray-12); /* page background */
+--color-text: var(--gray-2);   /* body text */
+--color-bg: var(--gray-12);    /* page background */
 --color-border: var(--gray-9); /* default borders */
 ```
 

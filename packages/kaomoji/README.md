@@ -1,29 +1,29 @@
-# @nlbs/kaomoji [ ■_■ ]
+# @nanoo-kit/kaomoji [ ■_■ ]
 
 Minimalist kaomoji for Nanoo Labs documentation.
 
 ## Usage
 
 ```ts
-import { log } from "@nlbs/kaomoji";
+import { log } from '@nanoo-kit/kaomoji'
 
-console.log(`${log.fatal} Database connection lost!`);
+console.log(`${log.fatal} Database connection lost!`)
 // → [ ✖_✖ ] Database connection lost!
 
-console.log(`${log.success} Deploy complete`);
+console.log(`${log.success} Deploy complete`)
 // → [ ^■^ ] Deploy complete
 
-console.log(`${log.idle} Waiting for task`);
+console.log(`${log.idle} Waiting for task`)
 // → [ □_□ ] Waiting for task
 ```
 
 Or consume the raw JSON in any language:
 
 ```ts
-import kaomoji from "@nlbs/kaomoji/kaomoji.json" with { type: "json" };
+import kaomoji from '@nanoo-kit/kaomoji/kaomoji.json' with { type: 'json' }
 
-kaomoji.fatal.value; // → "[ ✖_✖ ]"
-kaomoji.fatal.description; // → "Kernel panic"
+kaomoji.fatal.value // → "[ ✖_✖ ]"
+kaomoji.fatal.description // → "Kernel panic"
 ```
 
 ```python
@@ -37,7 +37,7 @@ print(data["fatal"]["value"])  # [ ✖_✖ ]
 Unknown keys return `[ ?_? ]`.
 
 ```ts
-log.unknown; // → "[ ?_? ]"
+log.unknown // → "[ ?_? ]"
 ```
 
 ## Reference

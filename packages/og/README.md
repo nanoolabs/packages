@@ -1,4 +1,4 @@
-# @nlbs/og [⌐■_■]
+# @nanoo-kit/og [⌐■_■]
 
 > Shared Open Graph image presets for Nanoo Labs sites, built on
 > [`astro-og-canvas`](https://github.com/delucis/astro-og-canvas).
@@ -6,7 +6,7 @@
 ## Install
 
 ```sh
-pnpm add @nlbs/og astro-og-canvas canvaskit-wasm
+pnpm add @nanoo-kit/og astro-og-canvas canvaskit-wasm
 ```
 
 `astro-og-canvas` is a peer dependency and `canvaskit-wasm` must be a direct
@@ -18,7 +18,7 @@ Endpoint at `src/pages/og/[...route].ts`:
 
 ```ts
 import { OGImageRoute } from 'astro-og-canvas'
-import { ogDefaults, ogSlug } from '@nlbs/og'
+import { ogDefaults, ogSlug } from '@nanoo-kit/og'
 import { getCollection } from 'astro:content'
 
 const pages: Record<string, { title: string; description?: string }> = {
