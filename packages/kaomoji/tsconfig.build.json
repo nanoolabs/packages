@@ -1,0 +1,12 @@
+{
+  "extends": "../../configs/tsconfig.build.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "./dist",
+    "declarationDir": "./dist",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+    "types": ["node"]
+  },
+  "include": ["index.js", "gen.js", "kaomoji.json"],
+  "exclude": ["node_modules", "dist", "test"]
+}
