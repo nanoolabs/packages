@@ -1,7 +1,6 @@
 {
   "name": "@nlbs/kaomoji",
   "version": "0.2.0",
-  "packageManager": "pnpm@12.9.1",
   "description": "Minimalist kaomoji for Nanoo Labs documentation",
   "type": "module",
   "main": "dist/index.js",
@@ -11,8 +10,8 @@
   },
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     },
     "./kaomoji.json": "./kaomoji.json"
   },
@@ -24,23 +23,29 @@
   ],
   "scripts": {
     "gen": "node gen.js",
-    "build": "node gen.js && tsc",
-    "dev": "tsc --watch",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "prepublishOnly": "pnpm build",
-    "prepare": "husky"
+    "build": "node gen.js && tsc -b",
+    "build:ci": "node gen.js && tsc -b",
+    "dev": "tsc -b --watch",
+    "test": "vitest run"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./kaomoji.json": "./kaomoji.json"
+    }
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nanoolabs/kaomoji.git"
+    "url": "git+https://github.com/nanoolabs/packages.git",
+    "directory": "packages/kaomoji"
   },
-  "homepage": "https://github.com/nanoolabs/kaomoji#readme",
+  "homepage": "https://github.com/nanoolabs/packages/tree/main/packages/kaomoji#readme",
   "bugs": {
-    "url": "https://github.com/nanoolabs/kaomoji/issues"
+    "url": "https://github.com/nanoolabs/packages/issues"
   },
   "keywords": [
     "nanoo",
@@ -52,16 +57,8 @@
   ],
   "author": "Adnan Slamet Wibowo <adnan@nanoolabs.dev>",
   "license": "ISC",
-  "lint-staged": {
-    "*.{js,ts}": "eslint --fix"
-  },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "eslint": "^10.12.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "typescript": "^5.8.3",
-    "typescript-eslint": "^8.71.1"
+    "@types/node": "^26.5.1",
+    "vitest": "^4.1.0"
   }
 }
