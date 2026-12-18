@@ -1,6 +1,6 @@
 {
-  "name": "@nlbs/css",
-  "version": "1.1.0",
+  "name": "@nanoo-kit/css",
+  "version": "0.1.0",
   "description": "High-performance CSS foundation for Nanoo Labs",
   "type": "module",
   "unpkg": "dist/nanoo.min.css",

@@ -1,5 +1,5 @@
 {
-  "name": "@nlbs/kaomoji",
+  "name": "@nanoo-kit/kaomoji",
   "version": "0.2.0",
   "description": "Minimalist kaomoji for Nanoo Labs documentation",
   "type": "module",

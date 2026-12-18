@@ -1,5 +1,5 @@
 {
-  "name": "@nlbs/og",
+  "name": "@nanoo-kit/og",
   "version": "0.1.0",
   "description": "Open Graph image presets for Nanoo Labs sites",
   "type": "module",
