@@ -1,0 +1,11 @@
+packages:
+  - "packages/*"
+
+preferWorkspacePackages: true
+linkWorkspacePackages: true
+saveWorkspaceProtocol: rolling
+autoInstallPeers: false
+allowBuilds:
+  "@biomejs/biome": true
+  lightningcss-cli: true
+  husky: true

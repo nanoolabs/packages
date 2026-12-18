@@ -1,0 +1,9 @@
+{
+  "extends": "./configs/tsconfig.base.json",
+  "files": [],
+  "references": [
+    { "path": "./packages/kaomoji/tsconfig.json" },
+    { "path": "./packages/og/tsconfig.json" }
+    // css is CSS-only (lightningcss), no TS config needed
+  ]
+}

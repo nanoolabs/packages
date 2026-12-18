@@ -34,7 +34,7 @@ coverage/
 .ntk/
 
 # changesets
-.changeset/*.md
+.changeset/
 !.changeset/README.md
 !.changeset/config.json
 
