@@ -33,17 +33,13 @@ coverage/
 # ntk
 .ntk/
 
-# changesets
-.changeset/
-!.changeset/README.md
-!.changeset/config.json
 
 # environment
 .env
 .env.local
 .env.*.local
 
-# platform specific (ignore if not used)
+# platform specific
 .vercel/
 .netlify/
 .astro/
