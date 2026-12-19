@@ -1,8 +1,9 @@
+/* biome-ignore-all format: align comments */
 /* ================================================================
-   DARK THEME: Default
+   DARK THEME: default
 
    color-scheme: dark tells browser to use dark mode for
-   native elements (scrollbars, form inputs, select dropdowns).
+   native elements (scrollbars, form inputs, select dropdowns)
    ================================================================ */
 :root,
 [data-theme='dark'] {
@@ -11,24 +12,26 @@
   /* ---------------------------------------------------------------
      BRAND
 
-     The "face" of the interface. Use sparingly.
+     the "face" of the interface. Use sparingly.
      brand = high contrast, brand-on = text on brand background
      --------------------------------------------------------------- */
-  --color-brand: var(--gray-0); /* white on dark */
-  --color-brand-muted: var(--gray-3); /* softer white */
+  --color-brand: var(--gray-0);        /* white on dark */
+  --color-brand-muted: var(--gray-3);  /* softer white */
   --color-brand-subtle: var(--gray-6); /* mid gray */
-  --color-brand-on: var(--gray-12); /* near black */
+  --color-brand-on: var(--gray-12);    /* near black */
 
   /* ---------------------------------------------------------------
      TEXT
 
      3 tiers: strong (headings), default (body), muted (captions)
      "on-muted" = text color when sitting on a muted background
+     WCAG 1.4.3: muted text on bg needs 4.5:1. gray-5 fails (~3.5:1),
+     gray-6 passes (~5.8:1). gray-7 still fails (~3.7:1).
      --------------------------------------------------------------- */
-  --color-text: var(--gray-2); /* default body text */
-  --color-text-strong: var(--gray-0); /* headings, emphasis */
-  --color-text-muted: var(--gray-5); /* captions, metadata */
-  --color-text-on-muted: var(--gray-0); /* text on muted bg */
+  --color-text: var(--gray-2);           /* default body text */
+  --color-text-strong: var(--gray-0);    /* headings, emphasis */
+  --color-text-muted: var(--gray-6);     /* captions, metadata */
+  --color-text-on-muted: var(--gray-0);  /* text on muted bg */
   --color-text-on-brand: var(--gray-12); /* text on brand bg */
 
   /* ---------------------------------------------------------------
@@ -37,50 +40,53 @@
      3 tiers: bg (page), surface (cards), muted (subtle areas)
      Dark: bg is darkest, surfaces are slightly lighter
      --------------------------------------------------------------- */
-  --color-bg: var(--gray-12); /* page background */
+  --color-bg: var(--gray-12);         /* page background */
   --color-bg-surface: var(--gray-11); /* cards, panels */
-  --color-bg-muted: var(--gray-10); /* subtle backgrounds */
+  --color-bg-muted: var(--gray-10);   /* subtle backgrounds */
 
   /* ---------------------------------------------------------------
      BORDER
 
      3 tiers: default, strong (emphasis), subtle (backgrounds)
+     WCAG 1.4.11: borders need 3:1 vs background. gray-9 is too faint;
+     gray-8 passes at ~3.3:1 on gray-12.
      --------------------------------------------------------------- */
-  --color-border: var(--gray-9); /* default borders */
-  --color-border-strong: var(--gray-7); /* emphasis borders */
-  --color-border-subtle: var(--gray-10); /* subtle dividers */
+  --color-border: var(--gray-8);          /* default borders */
+  --color-border-strong: var(--gray-7);   /* emphasis borders */
+  --color-border-subtle: var(--gray-10);  /* subtle dividers */
 
   /* ---------------------------------------------------------------
      STATE
 
-     Interaction feedback. These are semi transparent overlay
+     interaction feedback. These are semi transparent overlay
      oklch(1 0 0 / 0.04) = 4% white = subtle hover glow on dark
      oklch(0 0 0 / 0.7) = 70% black = modal backdrop
      --------------------------------------------------------------- */
-  --color-hover: oklch(100% 0 0deg / 4%); /* hover glow */
-  --color-active: oklch(100% 0 0deg / 8%); /* active/pressed */
-  --color-overlay: oklch(0% 0 0deg / 70%); /* modal backdrop */
+  --color-hover: oklch(100% 0 0deg / 4%);           /* hover glow */
+  --color-active: oklch(100% 0 0deg / 8%);          /* active/pressed */
+  --color-overlay: oklch(0% 0 0deg / 70%);          /* modal backdrop */
   --color-focus-ring: oklch(55% 0.05 250deg / 40%); /* focus outline */
 
   /* ---------------------------------------------------------------
      STATUS
 
-     Functional colors for feedback. "subtle" = low opacity background.
+     functional colors for feedback.
+     "subtle" = low opacity background.
      oklch(L C H) = Lightness, Chroma (saturation), Hue (color angle)
      Hue 25 = red, 250 = blue, 155 = green
      --------------------------------------------------------------- */
-  --color-danger: oklch(65% 0.2 25deg); /* red, errors */
-  --color-danger-hover: oklch(58% 0.22 25deg); /* darker red */
+  --color-danger: oklch(65% 0.2 25deg);              /* red, errors */
+  --color-danger-hover: oklch(58% 0.22 25deg);       /* darker red */
   --color-danger-subtle: oklch(65% 0.2 25deg / 12%); /* 12% opacity */
-  --color-info: oklch(65% 0.15 250deg); /* blue, info */
+  --color-info: oklch(65% 0.15 250deg);              /* blue, info */
   --color-info-subtle: oklch(65% 0.15 250deg / 12%);
-  --color-success: oklch(70% 0.19 155deg); /* green, success */
+  --color-success: oklch(70% 0.19 155deg);           /* green, success */
   --color-success-subtle: oklch(70% 0.19 155deg / 12%);
 
   /* ---------------------------------------------------------------
-     ACCENT: Multi color system
+     ACCENT: multi color system
 
-     Used sparingly for interactive elements, badges, and emphasis.
+     used sparingly for interactive elements, badges, and emphasis.
      "subtle" = low-opacity background for badges/callouts.
      --------------------------------------------------------------- */
   --color-accent-orange: var(--accent-orange);

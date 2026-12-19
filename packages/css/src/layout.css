@@ -14,13 +14,13 @@
   max-width: 64rem; /* 1024px */
 }
 
-/* Stack - vertical flow */
+/* stack - vertical flow */
 .nl-stack {
   display: flex;
   flex-direction: column;
 }
 
-/* Row - horizontal flow */
+/* row - horizontal flow */
 .nl-row {
   display: flex;
   flex-wrap: wrap;
@@ -33,7 +33,7 @@
   justify-content: center;
 }
 
-/* Grid presets */
+/* grid presets */
 .nl-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -49,7 +49,7 @@
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
 }
 
-/* Gap utilities - using token scale */
+/* gap utilities - using token scale */
 .nl-gap-xs {
   gap: var(--spacing-xs);
 } /* 4px */

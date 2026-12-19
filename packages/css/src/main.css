@@ -1,14 +1,16 @@
 /* ================================================================
-   MAIN: Full package entry point
+   MAIN: full package entry point
 
-   Imports everything: reset, tokens, themes, typography, components.
-   For tokens only (tailwind v4), use tokens.css .
+   imports everything: reset, tokens, themes, typography, components.
+   for tokens only (tailwind v4), use tokens.css .
    ================================================================ */
 @import './reset.css';
 @import './variables.css';
 @import './themes/dark.css';
 @import './themes/light.css';
-@import './aliases.css';
+@import './accessibility.css';
+@import './fluid-type.css';
+@import './patterns.css';
 @import './typography.css';
 @import './layout.css';
 @import './button.css';

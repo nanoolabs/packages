@@ -1,0 +1,32 @@
+/* ================================================================
+   FLUID TYPE: clamp-based responsive typography scale
+   based on Utopia fluid type methodology
+   breakpoints: 390px (mobile) / 768px (tablet) / 1440px (desktop)
+   ref: https://utopia.fyi/
+   ================================================================ */
+
+/* Display/Heading sizes - fluid from mobile to desktop */
+:root {
+  /* Display XL: 40 / 52 / 72px */
+  --text-display-xl: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  /* Display LG: 32 / 42 / 56px */
+  --text-display-lg: clamp(2rem, 4vw + 0.5rem, 3.5rem);
+  /* Display MD: 28 / 34 / 40px */
+  --text-display-md: clamp(1.75rem, 3vw + 0.5rem, 2.5rem);
+  /* Display SM: 24 / 28 / 32px */
+  --text-display-sm: clamp(1.5rem, 2.5vw + 0.25rem, 2rem);
+  /* Body LG: 18 / 19 / 20px */
+  --text-body-lg: clamp(1.125rem, 1vw + 1rem, 1.25rem);
+  /* Body: 16 / 17 / 18px */
+  --text-body: clamp(1rem, 0.5vw + 0.875rem, 1.125rem);
+  /* Body SM: 14 / 15 / 16px */
+  --text-body-sm: clamp(0.875rem, 0.25vw + 0.8rem, 1rem);
+}
+
+/* Line heights for each tier */
+:root {
+  --leading-tight: 1.1;
+  --leading-snug: 1.375;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+}

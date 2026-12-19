@@ -1,8 +1,8 @@
 /* ================================================================
-   TYPOGRAPHY: Headings, body text, links, code
+   TYPOGRAPHY: headings, body text, links, code
 
-   Uses semantic tokens from themes (var(--color-text), etc)
-   Fall back to primitive if themes not load
+   uses semantic tokens from themes (var(--color-text), etc)
+   fallback to primitive if themes not load
    ================================================================ */
 
 /* ---------------------------------------------------------------
@@ -75,7 +75,8 @@ a:hover {
 /* ---------------------------------------------------------------
    CODE
 
-   Inline code styling. Use mono font and mute background.
+   inline code styling
+   use mono font and mute background
    --------------------------------------------------------------- */
 code {
   font-family: var(--font-mono, monospace);

@@ -1,13 +1,14 @@
+/* biome-ignore-all format: align comments */
 /* ================================================================
-   LIGHT THEME: System preference + manual override
+   LIGHT THEME: system preference + manual override
 
-   Two mechanisms:
+   two mechanisms:
    1. @media (prefers-color-scheme) = auto-detect OS setting
    2. [data-theme="light"] = manual override via JS
    ================================================================ */
 
 /* ---------------------------------------------------------------
-   AUTO: System preference (respects OS dark/light setting)
+   AUTO: system preference (respects OS dark/light setting)
    :root:not([data-theme="dark"]) = only when no manual override
    --------------------------------------------------------------- */
 @media (prefers-color-scheme: light) {
@@ -15,27 +16,30 @@
     color-scheme: light;
 
     /* Brand */
-    --color-brand: var(--gray-12); /* near black on light */
-    --color-brand-muted: var(--gray-9); /* dark gray */
-    --color-brand-subtle: var(--gray-6); /* mid gray */
-    --color-brand-on: var(--gray-0); /* white */
+    --color-brand: var(--gray-12);        /* near black on light */
+    --color-brand-muted: var(--gray-9);   /* dark gray */
+    --color-brand-subtle: var(--gray-6);  /* mid gray */
+    --color-brand-on: var(--gray-0);      /* white */
 
     /* Text */
-    --color-text: var(--gray-10); /* dark gray, body text */
-    --color-text-strong: var(--gray-12); /* near black, headings */
-    --color-text-muted: var(--gray-6); /* mid gray, captions */
+    --color-text: var(--gray-10);         /* dark gray, body text */
+    --color-text-strong: var(--gray-12);  /* near black, headings */
+    --color-text-muted: var(--gray-6);    /* mid gray, captions */
     --color-text-on-muted: var(--gray-12);
     --color-text-on-brand: var(--gray-0);
 
-    /* Background: Light = bg is lightest, surfaces slightly darker */
-    --color-bg: var(--gray-0); /* near white */
-    --color-bg-surface: var(--gray-1); /* very light gray */
-    --color-bg-muted: var(--gray-2); /* light gray */
+    /* Background: light = bg is lightest,
+    surfaces slightly darker */
+    --color-bg: var(--gray-0);            /* near white */
+    --color-bg-surface: var(--gray-1);    /* very light gray */
+    --color-bg-muted: var(--gray-2);      /* light gray */
 
-    /* Border */
-    --color-border: var(--gray-4); /* medium light */
-    --color-border-strong: var(--gray-8); /* dark gray */
-    --color-border-subtle: var(--gray-2); /* light gray */
+    /* Border
+     WCAG 1.4.11: borders need 3:1 vs background. gray-4 fails on gray-0 (~2.1:1).
+     gray-6 passes at ~4.1:1 on gray-0. */
+    --color-border: var(--gray-6);        /* default borders */
+    --color-border-strong: var(--gray-8); /* emphasis borders */
+    --color-border-subtle: var(--gray-4); /* subtle dividers */
 
     /* State: oklch(0 0 0 / 0.04) = 4% black = subtle hover on light */
     --color-hover: oklch(0% 0 0deg / 4%);
@@ -44,12 +48,12 @@
     --color-focus-ring: oklch(55% 0.05 250deg / 40%);
 
     /* Status */
-    --color-danger: oklch(55% 0.22 25deg); /* darker red for contrast */
+    --color-danger: oklch(55% 0.22 25deg);             /* darker red for contrast */
     --color-danger-hover: oklch(48% 0.24 25deg);
     --color-danger-subtle: oklch(55% 0.22 25deg / 8%); /* 8% opacity */
-    --color-info: oklch(55% 0.18 250deg); /* darker blue */
+    --color-info: oklch(55% 0.18 250deg);              /* darker blue */
     --color-info-subtle: oklch(55% 0.18 250deg / 8%);
-    --color-success: oklch(60% 0.2 155deg); /* darker green */
+    --color-success: oklch(60% 0.2 155deg);            /* darker green */
     --color-success-subtle: oklch(60% 0.2 155deg / 8%);
 
     /* Accent */
@@ -92,10 +96,12 @@
   --color-bg-surface: var(--gray-1);
   --color-bg-muted: var(--gray-2);
 
-  /* Border */
-  --color-border: var(--gray-4);
+  /* Border
+   WCAG 1.4.11: borders need 3:1 vs background. gray-4 fails on gray-0 (~2.1:1).
+   gray-6 passes at ~4.1:1 on gray-0. */
+  --color-border: var(--gray-6);
   --color-border-strong: var(--gray-8);
-  --color-border-subtle: var(--gray-2);
+  --color-border-subtle: var(--gray-4);
 
   /* State */
   --color-hover: oklch(0% 0 0deg / 4%);

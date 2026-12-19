@@ -1,14 +1,16 @@
 /* ================================================================
-   TOKENS: Variables + Themes only
+   TOKENS: variables + themes only
 
-   Import this for tailwind v4 or when u only need CSS custom
+   import this for tailwind v4 or when u only need CSS custom
    properties without reset/typography/components
 
-   Usage:
-     @import '@nlbs/css';           → full package (reset + tokens + components)
-     @import '@nlbs/css/tokens';    → tokens only (variables + themes)
+   ref: https://tailwindcss.com/docs/preflight#overview
+
+   usage:
+     @import '@nanoo-kit/css';           → full package (reset + tokens + components)
+     @import '@nanoo-kit/css/tokens';    → tokens only (variables + themes)
    ================================================================ */
 @import './variables.css';
 @import './themes/dark.css';
 @import './themes/light.css';
-@import './aliases.css';
+@import './fluid-type.css';

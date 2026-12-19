@@ -1,0 +1,116 @@
+/* ================================================================
+   PATTERNS: reusable visual effects (dividers, glows, cards)
+   Ref: garden.bynan.dev, Resend email design patterns
+   ================================================================ */
+
+/* ---------------------------------------------------------------
+   SEAM DIVIDER: subtle horizontal rule with gradient fade
+   max-width 300px, centered, fades to transparent at edges
+   --------------------------------------------------------------- */
+.nl-divider {
+  position: relative;
+  isolation: isolate;
+}
+.nl-divider::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100%;
+  max-width: 300px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--color-text-strong) 45%, transparent),
+    transparent
+  );
+}
+
+/* ---------------------------------------------------------------
+   BLOOM: subtle glow emanating DOWN from seam line
+   radial gradient ellipse at top center
+   --------------------------------------------------------------- */
+.nl-divider::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 1;
+  width: min(320px, 100%);
+  height: 120px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 80% 100% at 50% 0%,
+    color-mix(in oklab, var(--color-text-strong) 10%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+/* ---------------------------------------------------------------
+   HERO GLOW: radial bloom behind content
+   large elliptical glow behind hero sections
+   --------------------------------------------------------------- */
+.nl-glow {
+  isolation: isolate;
+}
+.nl-glow::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -9rem;
+  z-index: -1;
+  width: min(60rem, 90vw);
+  height: 16rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklab, var(--color-text-strong) 12%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------
+   CARD: rounded-2xl, border 3 sides (no bottom), subtle gradient
+   Dark mode uses light gradient, light mode uses dark gradient
+   --------------------------------------------------------------- */
+.nl-card {
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  border-bottom-width: 0;
+  background: linear-gradient(180deg, rgb(80 80 80 / 0.15), transparent 70%);
+}
+
+/* ---------------------------------------------------------------
+   ECO GRID: teaser grid - 3 cards mobile/tablet, 6 desktop
+   --------------------------------------------------------------- */
+.eco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+}
+@media (min-width: 1024px) {
+  .eco-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------
+   UTILITY SHORTCUTS
+   --------------------------------------------------------------- */
+.rounded-pill {
+  border-radius: var(--radius-pill);
+}
+.border-muted {
+  border-color: currentColor;
+}
+.border-strong {
+  border-color: var(--color-border-strong);
+}
+.divide-muted > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--color-border);
+}

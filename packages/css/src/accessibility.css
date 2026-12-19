@@ -1,0 +1,97 @@
+/* ================================================================
+   ACCESSIBILITY: WCAG compliance + UX improvements
+   ref: WCAG 2.1 AA, Tailwind preflight focus styles
+   ================================================================ */
+
+/* ---------------------------------------------------------------
+   WCAG 2.4.11 Focus Not Obscured (minimum)
+   sticky header/footer can obscure focused elements.
+   give scroll room equal to sticky header height (~64px = 4rem).
+   use 5rem for safety margin.
+   --------------------------------------------------------------- */
+:root {
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: 5rem;
+}
+
+/* ---------------------------------------------------------------
+   WCAG 2.3.3 Animation from Interactions (prefers-reduced-motion)
+   disable non-essential motion for users who prefer reduced motion.
+   ref: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+   !important is intentional here to override author styles per spec.
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------
+   FOCUS VISIBLE: WCAG 2.4.7 Focus Visible
+   high-contrast focus ring for keyboard navigation.
+   :where() = zero specificity, easy to override.
+   --------------------------------------------------------------- */
+:where(a, button, summary, [tabindex], input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* remove default focus ring for mouse users (only show on keyboard) */
+:where(a, button, summary, [tabindex], input, select, textarea):focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------------------------------------------------------------
+   SELECTION COLORS
+   consistent brand selection across themes
+   --------------------------------------------------------------- */
+::selection {
+  background-color: color-mix(in oklab, var(--color-brand) 20%, transparent);
+  color: var(--color-text);
+}
+[data-theme='dark'] ::selection {
+  background-color: var(--color-brand);
+  color: var(--color-brand-on);
+}
+
+/* ---------------------------------------------------------------
+   SCROLLBAR STYLES
+   theme-aware scrollbars for webkit browser
+   --------------------------------------------------------------- */
+::-webkit-scrollbar {
+  height: 0.5rem;
+  width: 0.5rem;
+}
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-muted);
+}
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+}
+[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-brand);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+[data-theme='dark'] * {
+  scrollbar-color: var(--color-border) transparent;
+}
