@@ -50,6 +50,5 @@ jobs:
         uses: changesets/action@v2
         with:
           publish-script: pnpm exec changeset publish
-          format: false # disable Biome formatting of CHANGELOG.md (files don't exist yett)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
