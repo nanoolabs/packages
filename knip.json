@@ -1,0 +1,25 @@
+{
+  "$schema": "https://unpkg.com/knip@latest/schema.json",
+  "workspaces": {
+    "packages/*": {
+      "entry": ["src/index.js"],
+      "project": ["src/**/*.{js,ts}"],
+      "ignoreDependencies": [
+        "astro-og-canvas",
+        "typescript",
+        "vitest",
+        "@types/node",
+        "vitest/globals"
+      ]
+    },
+    "packages/css": {
+      "ignoreDependencies": ["prettier", "stylelint"]
+    },
+    "packages/kaomoji": {
+      "ignoreDependencies": ["husky"]
+    }
+  },
+  "entry": [],
+  "project": [],
+  "ignoreDependencies": ["husky", "turbo", "@changesets/changelog-github"]
+}

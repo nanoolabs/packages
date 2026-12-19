@@ -1,0 +1,14 @@
+# socket.dev security config
+# free for open source: https://socket.dev
+triggerPaths:
+  - "packages/*/package.json"
+  - "package.json"
+  - "pnpm-lock.yaml"
+  - "pnpm-workspace.yaml"
+
+blockExoticSubdeps: true
+minimumReleaseAge: 2880 # 48 hours
+
+# ignore these (internal/known safe)
+ignoreIssues:
+  - "@nanoo-kit/*" # internal packages
