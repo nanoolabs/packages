@@ -1,0 +1,15 @@
+#!/bin/sh
+# this zero dependency commit message validation
+# convention: type(scope): subject
+# types: feat, fix, docs, chore, refactor, test, ci, build, perf
+
+MSG=$(cat "$1")
+PATTERN='^(feat|fix|docs|chore|refactor|test|ci|build|perf)(\([a-z0-9-]+\))?!?: .+'
+
+echo "$MSG" | grep -Eq "$PATTERN" || {
+  echo "invalid commit format"
+  echo "expected: type(scope): subject"
+  echo "types: feat, fix, docs, chore, refactor, test, ci, build, perf"
+  echo "example: feat(css): add fluid type scale"
+  exit 1
+}
