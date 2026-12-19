@@ -8,27 +8,28 @@ permissions:
   contents: write
   pull-requests: write
   packages: write
-  # OIDC for npm trusted publishers:
-  # https://docs.npmjs.com/trusted-publishers#configuring-trusted-publishing
   id-token: write
 
 jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
-    environment: production
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
+          node-version: 26
           cache: "pnpm"
           registry-url: "https://registry.npmjs.org"
 
@@ -41,13 +42,13 @@ jobs:
       - name: Run tests
         run: pnpm test:ci
 
+      # changesets/action handles version bump + changelog in Release PR
+      # On merge, auto-publishes via OIDC (id-token: write)
+      # docs OIDC for npm trusted publishers:
+      # https://docs.npmjs.com/trusted-publishers#configuring-trusted-publishing
       - name: Create Release Pull Request or Publish
-        id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          version: pnpm run version
-          publish: pnpm exec changeset publish
-          commit: "[ci] release"
-          title: "[ci] release"
+          publish-script: pnpm exec changeset publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
