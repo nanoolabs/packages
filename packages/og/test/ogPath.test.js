@@ -1,7 +1,5 @@
-// @ts-check
-import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import test from 'node:test'
+import { describe, expect, it } from 'vitest'
 import { ogDefaults, ogPath, ogSlug } from '../dist/index.js'
 
 const LOCALES = ['en', 'id']
@@ -14,45 +12,49 @@ const routes = {
   '/blog/hello-world/': '/og/blog/hello-world.png',
   '/id/blog/hello-world/': '/og/blog/hello-world.png',
   '/terms': '/og/terms.png',
-  // must not be eaten by the locale prefix
   '/identity': '/og/identity.png',
 }
 
-test('ogPath maps route pathname -> emitted og path', () => {
-  for (const [pathname, expected] of Object.entries(routes)) {
-    assert.equal(ogPath(pathname, LOCALES), expected, pathname)
-  }
+describe('ogPath', () => {
+  it('maps route pathname -> emitted og path', () => {
+    for (const [pathname, expected] of Object.entries(routes)) {
+      expect(ogPath(pathname, LOCALES)).toBe(expected)
+    }
+  })
+
+  it('strips nothing when no locales are passed', () => {
+    expect(ogPath('/blog/x')).toBe('/og/blog/x.png')
+    expect(ogPath('/id/blog/x')).toBe('/og/id/blog/x.png')
+    expect(ogPath('/')).toBe('/og/home.png')
+  })
 })
 
-test('ogPath strips nothing when no locales are passed', () => {
-  assert.equal(ogPath('/blog/x'), '/og/blog/x.png')
-  assert.equal(ogPath('/id/blog/x'), '/og/id/blog/x.png')
-  assert.equal(ogPath('/'), '/og/home.png')
+describe('ogSlug', () => {
+  it('keeps dots in slugs, unlike the library default getSlug', () => {
+    expect(ogSlug('v2.0.0-notes')).toBe('v2.0.0-notes.png')
+    expect(ogSlug('blog/hello-world')).toBe('blog/hello-world.png')
+  })
 })
 
-test('ogSlug keeps dots in slugs, unlike the library default getSlug', () => {
-  assert.equal(ogSlug('v2.0.0-notes'), 'v2.0.0-notes.png')
-  assert.equal(ogSlug('blog/hello-world'), 'blog/hello-world.png')
-})
+describe('ogDefaults', () => {
+  it('logo path is absolute and ships with the package', () => {
+    const { logo } = ogDefaults
+    expect(logo).toBeDefined()
+    if (logo) {
+      expect(logo.path).toMatch(/^\//)
+      expect(existsSync(logo.path)).toBe(true)
+    }
+  })
 
-test('logo path is absolute and ships with the package', () => {
-  const { logo } = ogDefaults
-  assert.ok(logo, 'logo preset must stay wired')
-  assert.ok(
-    logo.path.startsWith('/'),
-    'logo.path must be absolute, cwd-relative breaks fs.readFile',
-  )
-  assert.ok(existsSync(logo.path), `missing asset: ${logo.path}`)
-})
+  it('both font weights are declared, or bold silently renders as 400', () => {
+    const fonts = ogDefaults.fonts ?? []
+    expect(fonts).toHaveLength(2)
+    expect(fonts[0]).toMatch(/400/)
+    expect(fonts[1]).toMatch(/700/)
+  })
 
-test('both font weights are declared, or bold silently renders as 400', () => {
-  const fonts = ogDefaults.fonts ?? []
-  assert.equal(fonts.length, 2)
-  assert.match(fonts[0], /400/)
-  assert.match(fonts[1], /700/)
-})
-
-test('preset carries no title/description, those come from the page', () => {
-  assert.ok(!('title' in ogDefaults))
-  assert.ok(!('description' in ogDefaults))
+  it('preset carries no title/description, those come from the page', () => {
+    expect('title' in ogDefaults).toBe(false)
+    expect('description' in ogDefaults).toBe(false)
+  })
 })

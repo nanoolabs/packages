@@ -1,8 +1,7 @@
+// @ts-nocheck
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const data = JSON.parse(
-  readFileSync(new URL('./kaomoji.json', import.meta.url), 'utf8'),
-)
+const data = JSON.parse(readFileSync(new URL('./kaomoji.json', import.meta.url), 'utf8'))
 
 // validate before write:
 // hole in data renders as blank cell in
@@ -18,9 +17,7 @@ for (const [key, entry] of rows) {
 // split at each lower/digit -> upper
 // boundary, then capitalize first char.
 const title = (key) =>
-  key
-    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-    .replace(/^./, (c) => c.toUpperCase())
+  key.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase())
 
 // spread counts code points; .length counts UTF-16 units and skew astral
 // chars, display width itself is pin by the no-fullwidth data rule.
@@ -46,14 +43,13 @@ const table = (group) => {
   const w = [0, 1, 2].map((i) =>
     width(group.rows.map((r) => [r.name, r.kaomoji, r.description][i])),
   )
-  const line = (cells) =>
-    `| ${cells.map((c, i) => pad(c, w[i])).join(' | ')} |`
+  const line = (cells) => `| ${cells.map((c, i) => pad(c, w[i])).join(' | ')} |`
   return [
     `## ${group.name}`,
     '',
     line(['Name', 'Kaomoji', 'Description']),
     // ':' is one cell of separator, hence width - 1 dashes
-    line(w.map((n) => ':' + '-'.repeat(n - 1))),
+    line(w.map((n) => `:${'-'.repeat(n - 1)}`)),
     ...group.rows.map((r) => line([r.name, r.kaomoji, r.description])),
   ].join('\n')
 }
@@ -66,5 +62,5 @@ const doc = [
   ...groups.flatMap((g) => [table(g), '']),
 ].join('\n')
 
-writeFileSync(new URL('./KAOMOJI.md', import.meta.url), doc.trimEnd() + '\n')
+writeFileSync(new URL('./KAOMOJI.md', import.meta.url), `${doc.trimEnd()}\n`)
 console.log(`KAOMOJI.md: ${rows.length} entry, ${groups.length} kategori`)
