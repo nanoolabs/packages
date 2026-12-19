@@ -16,7 +16,9 @@
     "./kaomoji.json": "./kaomoji.json"
   },
   "files": [
-    "dist",
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/kaomoji.json",
     "kaomoji.json",
     "KAOMOJI.md",
     "LICENSE"
