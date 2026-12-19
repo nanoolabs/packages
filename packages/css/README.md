@@ -42,8 +42,8 @@ pnpm add @nanoo-kit/css
 
 ## Entry Points
 
-| Import                     | Output                | Use Case                 |
-| -------------------------- | --------------------- | ------------------------ |
+| Import                          | Output                | Use Case                 |
+| ------------------------------- | --------------------- | ------------------------ |
 | `@import '@nanoo-kit/css'`      | `dist/tokens.min.css` | Tailwind v4, tokens only |
 | `@import '@nanoo-kit/css/full'` | `dist/nanoo.min.css`  | Full package             |
 

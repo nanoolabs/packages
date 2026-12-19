@@ -2,6 +2,7 @@
   "$schema": "https://unpkg.com/@changesets/config@4.0.0/schema.json",
   "changelog": ["@changesets/changelog-github", { "repo": "nanoolabs/packages" }],
   "commit": false,
+  "format": false,
   "linked": [],
   "access": "public",
   "baseBranch": "main",

@@ -1,14 +1,15 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "ignoreUnknown": true,
+    "includes": ["**", "!!**/dist", "!.changeset", "!!**/CHANGELOG*.md"]
+  },
   "vcs": {
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
   },
-  "files": {
-    "ignoreUnknown": true,
-    "includes": ["**", "!dist", "!node_modules", "!pnpm-lock.yaml"]
-  },
+
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
@@ -77,12 +78,5 @@
         "noUselessCatch": "error"
       }
     }
-  },
-  "overrides": [
-    {
-      "includes": ["**/*.md", "**/CHANGELOG.md"],
-      "formatter": { "enabled": false },
-      "linter": { "enabled": false }
-    }
-  ]
+  }
 }
