@@ -1,6 +1,6 @@
 {
   "name": "@nanoo-kit/css",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "High-performance CSS foundation for Nanoo Labs",
   "type": "module",
   "engines": {
