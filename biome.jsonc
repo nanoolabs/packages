@@ -80,7 +80,7 @@
   },
   "overrides": [
     {
-      "includes": ["**/*.md"],
+      "includes": ["**/*.md", "**/CHANGELOG.md"],
       "formatter": { "enabled": false },
       "linter": { "enabled": false }
     }
