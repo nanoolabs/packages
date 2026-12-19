@@ -1,6 +1,6 @@
 {
   "name": "@nanoo-kit/og",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open Graph image presets for Nanoo Labs sites",
   "type": "module",
   "engines": {
