@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run lint
+        run: pnpm lint
+
+      - name: Run format check
+        run: pnpm format:check
+
+      - name: Run typecheck
+        run: pnpm typecheck:ci
+
+      - name: Run tests
+        run: pnpm test:ci
+
+      - name: Build packages
+        run: pnpm build:ci
+
+      - name: Run publint
+        run: pnpm publint
+
+      - name: Run audit
+        run: pnpm audit
+
+      - name: Run knip
+        run: pnpm knip
+
+      # docs setup: https://docs.socket.dev/docs/socket-for-github-actions#setup-the-github-actions-workflow
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+      - name: Run Socket security check
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          SOCKET_SECURITY_API_KEY: ${{ secrets.SOCKET_SECURITY_API_KEY }}
+          GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          uvx socketsecurity \
+            --target-path $GITHUB_WORKSPACE \
+            --scm github \
+            --pr-number 0
