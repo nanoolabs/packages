@@ -56,7 +56,7 @@ jobs:
 
       # docs setup: https://docs.socket.dev/docs/socket-for-github-actions#setup-the-github-actions-workflow
       - name: Setup uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.4.2
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
       - name: Run Socket security check
