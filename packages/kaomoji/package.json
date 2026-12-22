@@ -61,6 +61,6 @@
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^26.5.1",
-    "vitest": "^4.1.0"
+    "vitest": "^5.0.0"
   }
 }
