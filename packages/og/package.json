@@ -16,9 +16,7 @@
   "files": [
     "dist/index.js",
     "dist/index.d.ts",
-    "assets",
-    "README.md",
-    "LICENSE"
+    "assets"
   ],
   "scripts": {
     "build": "tsc -b",
