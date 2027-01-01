@@ -28,14 +28,15 @@
     "changeset": "changeset"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.12",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
+    "@types/node": "^26.6.12",
     "husky": "^9.1.7",
-    "knip": "^6.56.2",
+    "knip": "^6.59.0",
     "publint": "^0.3.25",
-    "turbo": "^2.11.17",
-    "typescript": "^6.0.3"
+    "turbo": "^2.11.19",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=22.0.0"
