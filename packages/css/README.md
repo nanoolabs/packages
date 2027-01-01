@@ -1,129 +1,106 @@
 # @nanoo-kit/css [⌐■_■]
 
-> CSS foundation for the Nanoo Labs ecosystem. Design tokens, resets, and utility components built on LightningCSS.
+Design tokens CSS for Nanoo Labs. OKLCH custom properties. Dark-first, zero runtime. Tokens only, no reset, no components.
 
-`pnpm` `LightningCSS` `CSS Custom Properties` `OKLCH` `Design Tokens`
+## What this is
 
-## Overview
-
-This package provides the core visual identity for Nanoo Labs: minimal CSS reset, design tokens as CSS custom properties (OKLCH color space), and essential UI components. Dark-first, zero runtime, framework-agnostic.
-
-## Architecture & Tech Stack
-
-- **Build:** LightningCSS CLI (`lightningcss-cli`) for bundling, minification, and autoprefixing
-- **Tokens:** CSS custom properties with OKLCH color space (pure neutral grays)
-- **Components:** BEM-like `nl-*` classes for container, button, card, typography
-- **Themes:** Dark-first with light override via `@media` + `[data-theme]`
-- **Zero runtime:** No pre-processor, no framework. Output is static CSS
+This package provides only CSS variables (design tokens): colors, spacing, radius, fonts, and fluid typography scale. No reset, no HTML element rules, no components, no utility classes.
 
 ## Usage
-
-### Install
 
 ```bash
 pnpm add @nanoo-kit/css
 ```
 
-### Import
+```css
+@import '@nanoo-kit/css';
+```
+
+Example usage in your own CSS:
 
 ```css
-/* Tokens only (Tailwind v4, custom styling) */
-@import '@nanoo-kit/css';
-
-/* Full package (reset + tokens + typography + components) */
-@import '@nanoo-kit/css/full';
-```
-
-### CDN
-
-```html
-<link rel="stylesheet" href="https://unpkg.com/@nanoo-kit/css" />
-```
-
-## Entry Points
-
-| Import                          | Output                | Use Case                 |
-| ------------------------------- | --------------------- | ------------------------ |
-| `@import '@nanoo-kit/css'`      | `dist/tokens.min.css` | Tailwind v4, tokens only |
-| `@import '@nanoo-kit/css/full'` | `dist/nanoo.min.css`  | Full package             |
-
-## Project Structure
-
-```
-src/
-├── tokens.css           # Entry: variables + themes only
-├── main.css             # Entry: full package (reset + tokens + components)
-├── reset.css            # Minimal reset
-├── variables.css        # Primitives: gray scale, spacing, radius, shadow, border, duration, typography
-├── aliases.css          # Backward compatibility (--nl-* tokens)
-├── themes/
-│   ├── dark.css         # Semantic tokens (default)
-│   └── light.css        # Light overrides
-├── typography.css       # Headings, text utils, links
-├── layout.css           # Container classes
-├── button.css           # Button variants
-└── card.css             # Card component
+@theme inline {
+  --color-primary: var(--color-brand);
+  --spacing: var(--spacing-md);
+  --radius-md: var(--radius-md);
+}
 ```
 
 ## Tokens
 
 ### Gray Scale (OKLCH)
 
-Pure neutral grays with zero chroma (no color tint):
-
 ```css
---gray-0: oklch(0.99 0 0); /* near white */
---gray-6: oklch(0.64 0 0); /* mid gray */
---gray-12: oklch(0.1 0 0); /* near black */
+--gray-0: oklch(0.99 0 0);
+--gray-6: oklch(0.64 0 0);
+--gray-12: oklch(0.1 0 0);
 ```
 
-### Semantic Tokens
-
-Theme-aware tokens that reference primitives:
+### Semantic
 
 ```css
---color-text: var(--gray-2);   /* body text */
---color-bg: var(--gray-12);    /* page background */
---color-border: var(--gray-9); /* default borders */
+--color-text: var(--gray-2);
+--color-bg: var(--gray-12);
+--color-border: var(--gray-9);
+--color-brand: var(--gray-0);
+--color-brand-on: var(--gray-12);
 ```
 
-### Aliases
-
-Backward compatibility with old `--nl-*` tokens:
+### Spacing
 
 ```css
---nl-color-primary: var(--color-brand);
---nl-color-ink: var(--color-text);
---nl-canvas: var(--color-bg);
---nl-space-xs: var(--spacing-xs);
+--spacing-xs: 0.25rem;
+--spacing-sm: 0.5rem;
+--spacing-md: 1rem;
+--spacing-lg: 1.5rem;
+--spacing-xl: 2rem;
+--spacing-2xl: 3rem;
 ```
 
-## Theming
+### Radius
 
-Dark by default. Light mode via `@media (prefers-color-scheme)` or `[data-theme="light"]`.
+```css
+--radius-sm: 0.25rem;
+--radius-md: 0.5rem;
+--radius-lg: 0.75rem;
+--radius-pill: 9999px;
+```
+
+### Fluid Typography
+
+```css
+--text-display-xl: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+--text-display-lg: clamp(2rem, 4vw + 0.5rem, 3.5rem);
+--text-body: clamp(1rem, 0.5vw + 0.875rem, 1.125rem);
+```
+
+## Theme
+
+Dark default. Light via `[data-theme="light"]`.
 
 ```html
 <html data-theme="light"></html>
 ```
 
+## Structure
+
+```
+src/
+├── tokens.css
+├── variables.css
+├── themes/
+│   ├── dark.css
+│   └── light.css
+└── fluid-type.css
+```
+
 ## Development
 
-| Command             | Description           |
-| ------------------- | --------------------- |
-| `pnpm build`        | Minified prod bundles |
-| `pnpm dev`          | Watch + unminified    |
-| `pnpm format:check` | Check formatting      |
-| `pnpm format`       | Fix formatting        |
-
-## Nanoo Labs Ecosystem
-
-Part of the [nanoolabs.dev](https://nanoolabs.dev) ecosystem. Keep design tokens and component contracts in sync with consuming repos.
-
-## Contributing
-
-1. Branch from `main` with `refactor/name` naming
-2. Commit messages follow Conventional Commits
-3. Rebuild before pushing: `pnpm build`
+| Command                  | Description       |
+| ------------------------ | ----------------- |
+| `pnpm build`             | Production bundle |
+| `pnpm dev`               | Watch             |
+| `pnpm build` before push |
 
 ## License
 
