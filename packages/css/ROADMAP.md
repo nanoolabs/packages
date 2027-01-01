@@ -1,27 +1,28 @@
-# @nanoo-kit/css Roadmap
+# @nanoo-kit/css roadmap
 
-## v0.3.0
+Scope: design tokens only (variables + themes + fluid type). No reset, no
+components, no utility classes; safe to import alongside Tailwind v4, UnoCSS,
+or any other CSS engine. See `src/tokens.css` header.
 
-- [x] Modular structure (per-concern files)
-- [x] Heading classes (h1–h6, display-lg)
-- [x] Grid/flex layout utilities (`.nl-stack`, `.nl-row`, `.nl-grid-*`)
-- [x] Gap utilities (`.nl-gap-*`)
-- [x] Light theme (hybrid `@media` + `[data-theme]`)
-- [x] Touch target minimum (`--nl-touch-min: 3rem`)
-- [x] `--nl-hairline` structural alias
+## Shipped (0.1.x)
 
-## v1.1.0
-
-- [x] Shadow tokens (`--shadow-sm`, `--shadow-md`, `--shadow-lg`)
+- [x] Token set: gray scale (OKLCH neutral), spacing, shadows, hairline border
+- [x] Fluid type scale (Utopia-style clamp, 390/768/1440px breakpoints)
+- [x] Dark theme default + light theme (`@media (prefers-color-scheme)` + `[data-theme]`)
+- [x] Tokens-only build (`dist/tokens.min.css`) via lightningcss
 
 ## Next
 
-- [ ] Responsive variants (breakpoint prefixes)
-- [ ] Form elements (input, select, textarea, label)
-- [ ] Animations / transitions (fade, slide, spin)
-- [ ] Utility helper (margin, padding, display)
+- [ ] Document token inventory in README (check off as tokens are added/renamed)
+- [ ] Size-adjusted `@media` targets via lightningcss `--targets` if browser support shifts
 
-## Future
+## Out of scope (removed in 0.1.x, won't return)
 
-- [ ] Testing (Playwright a11y + visual snapshot)
-- [ ] CI pipeline
+- Reset / normalize
+- Component classes (buttons, cards, forms)
+- Utility classes (grid, gap, spacing helpers)
+- Heading classes
+
+## Future (only if scope expands deliberately)
+
+- [ ] Visual regression / a11y test setup (Playwright) for theme output
