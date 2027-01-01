@@ -6,27 +6,20 @@
   "engines": {
     "node": ">=22.0.0"
   },
-  "unpkg": "dist/nanoo.min.css",
-  "jsdelivr": "dist/nanoo.min.css",
+  "unpkg": "dist/tokens.min.css",
+  "jsdelivr": "dist/tokens.min.css",
   "exports": {
     ".": "./dist/tokens.min.css",
-    "./style.css": "./dist/tokens.min.css",
-    "./full": "./dist/nanoo.min.css",
-    "./full/style.css": "./dist/nanoo.min.css"
+    "./style.css": "./dist/tokens.min.css"
   },
   "files": [
-    "dist",
-    "src",
-    "README.md",
-    "LICENSE"
+    "dist"
   ],
   "publishConfig": {
     "access": "public",
     "exports": {
       ".": "./dist/tokens.min.css",
-      "./style.css": "./dist/tokens.min.css",
-      "./full": "./dist/nanoo.min.css",
-      "./full/style.css": "./dist/nanoo.min.css"
+      "./style.css": "./dist/tokens.min.css"
     }
   },
   "repository": {
@@ -39,9 +32,9 @@
     "url": "https://github.com/nanoolabs/packages/issues"
   },
   "scripts": {
-    "build": "lightningcss --minify --bundle --targets 'last 2 versions' src/tokens.css -o dist/tokens.min.css && lightningcss --minify --bundle --targets 'last 2 versions' src/main.css -o dist/nanoo.min.css",
-    "build:ci": "lightningcss --minify --bundle --targets 'last 2 versions' src/tokens.css -o dist/tokens.min.css && lightningcss --minify --bundle --targets 'last 2 versions' src/main.css -o dist/nanoo.min.css",
-    "dev": "chokidar 'src/**/*.css' -c 'lightningcss --bundle src/tokens.css -o dist/tokens.css && lightningcss --bundle src/main.css -o dist/nanoo.css'",
+    "build": "lightningcss --minify --bundle --targets 'last 2 versions' src/tokens.css -o dist/tokens.min.css",
+    "build:ci": "lightningcss --minify --bundle --targets 'last 2 versions' src/tokens.css -o dist/tokens.min.css",
+    "dev": "chokidar 'src/**/*.css' -c 'lightningcss --bundle src/tokens.css -o dist/tokens.css'",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "stylelint \"src/**/*.css\"",
@@ -59,8 +52,7 @@
     "tokens",
     "variables",
     "dark-mode",
-    "light-mode",
-    "reset"
+    "light-mode"
   ],
   "author": "Adnan Slamet Wibowo <adnan@nanoolabs.dev>",
   "license": "ISC",
